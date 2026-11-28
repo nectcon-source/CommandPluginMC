@@ -1,0 +1,9 @@
+{
+  "name": "CommandPluginMC",
+  "main": "fun.cactus.CommandPluginMC.CommandPluginMC",
+  "version": "1.0.0",
+  "apiVersion": "1.0.0",
+  "authors": ["cactus_spike1"],
+  "depend": [],
+  "softDepend": []
+}
