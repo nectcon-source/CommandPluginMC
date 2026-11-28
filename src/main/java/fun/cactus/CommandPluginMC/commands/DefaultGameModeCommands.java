@@ -10,21 +10,23 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.GameType;
 
 public class DefaultGameModeCommands {
-   public static void register(CommandDispatcher<CommandSourceStack> commanddispatcher) {
-      LiteralArgumentBuilder<CommandSourceStack> literalargumentbuilder = Commands.literal("defaultgamemode").requires(commandsourcestack -> commandsourcestack.hasPermission(2));
+   public static void register(CommandDispatcher<CommandSourceStack> register) {
+      LiteralArgumentBuilder<CommandSourceStack> literalargumentbuilder = Commands.literal("defaultgamemode")
+              .requires(stack -> stack.hasPermission(2));
 
       for (GameType gametype : GameType.values()) {
          if (gametype != GameType.NOT_SET) {
-            literalargumentbuilder.then(Commands.literal(gametype.getName()).executes(commandcontext -> setMode(commandcontext.getSource(), gametype)));
+            literalargumentbuilder.then(Commands.literal(gametype.getName())
+                    .executes(ctx -> setMode(ctx.getSource(), gametype)));
          }
       }
 
-      commanddispatcher.register(literalargumentbuilder);
+      register.register(literalargumentbuilder);
    }
 
-   private static int setMode(CommandSourceStack commandsourcestack, GameType gametype) {
+   private static int setMode(CommandSourceStack stack, GameType gametype) {
       int i = 0;
-      MinecraftServer minecraftserver = commandsourcestack.getServer();
+      MinecraftServer minecraftserver = stack.getServer();
       minecraftserver.setDefaultGameType(gametype);
       if (minecraftserver.getForceGameType()) {
          for (ServerPlayer serverplayer : minecraftserver.getPlayerList().getPlayers()) {
@@ -35,7 +37,7 @@ public class DefaultGameModeCommands {
          }
       }
 
-      commandsourcestack.sendSuccess(new TranslatableComponent("commands.defaultgamemode.success", gametype.getDisplayName()), true);
+      stack.sendSuccess(new TranslatableComponent("commands.defaultgamemode.success", gametype.getDisplayName()), true);
       return i;
    }
 }
