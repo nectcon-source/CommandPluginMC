@@ -29,9 +29,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.*;
 import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.server.bossevents.CustomBossEvent;
-import net.minecraft.server.commands.BossBarCommands;
-import net.minecraft.server.commands.data.DataAccessor;
-import net.minecraft.server.commands.data.DataCommands;
+import fun.cactus.CommandPluginMC.commands.data.*;
+
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Blocks;

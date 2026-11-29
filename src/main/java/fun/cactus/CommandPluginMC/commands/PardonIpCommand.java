@@ -8,7 +8,6 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.TranslatableComponent;
-import net.minecraft.server.commands.BanIpCommands;
 import net.minecraft.server.players.IpBanList;
 
 import java.util.regex.Matcher;

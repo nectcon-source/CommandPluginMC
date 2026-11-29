@@ -3,12 +3,28 @@ plugins {
 }
 
 group = 'fun.cactus'
-version = '1.0-SNAPSHOT'
+
+// Передавайте номер сборки извне; если его нет — используйте версию из Gradle.
+version = findProperty('buildVersion') ?: '1.0-SNAPSHOT'
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    compileOnly( fileTree(dir: 'libs', include: ['*.jar']))
+    compileOnly fileTree(dir: 'libs', include: ['*.jar'])
+}
+
+// Одной командой: проверки и сборка свежего JAR
+tasks.register('verifyAndBuild') {
+    dependsOn 'clean', 'check', 'jar'
+}
+
+// Пример загрузки в локальную папку.
+// Замените путь на нужный сервер или добавьте задачу загрузки для вашего хостинга.
+tasks.register('uploadBuild', Copy) {
+    dependsOn 'verifyAndBuild'
+
+    from tasks.named('jar').flatMap { it.archiveFile }
+    into layout.buildDirectory.dir('uploaded')
 }

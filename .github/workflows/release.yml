@@ -1,0 +1,33 @@
+name: Build and publish release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Скачать код
+        uses: actions/checkout@v6
+
+      - name: Установить Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '16'
+
+      - name: Проверить и собрать
+        run: ./gradlew clean check build -PbuildVersion="${GITHUB_REF_NAME#v}"
+
+      - name: Создать GitHub Release и загрузить JAR
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Release ${{ github.ref_name }}
+          files: build/libs/*.jar

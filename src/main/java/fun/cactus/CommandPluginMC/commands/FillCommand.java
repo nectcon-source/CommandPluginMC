@@ -13,7 +13,6 @@ import net.minecraft.commands.arguments.blocks.BlockStateArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.TranslatableComponent;
-import net.minecraft.server.commands.SetBlockCommand;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.level.block.Block;
@@ -221,7 +220,7 @@ public class FillCommand {
             return blockinput;
         });
 
-        public final net.minecraft.server.commands.SetBlockCommand.Filter filter;
+        public final SetBlockCommand.Filter filter;
 
         private Mode(SetBlockCommand.Filter setblockcommand$filter) {
             this.filter = setblockcommand$filter;
